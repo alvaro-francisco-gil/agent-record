@@ -134,3 +134,7 @@ and the CI frontmatter step, which uses `yq` (preinstalled on GitHub's Ubuntu ru
 on this machine). The first CI run after the push is the first time those lines run.
 
 Retire this plan when the directory has accepted 1.4.0 past "Directory policy".
+That happened on 2026-11-11: every automatic step passed, Directory policy "with
+warnings", and 1.4.0 is waiting for a reviewer (`_workspace` plan
+`plugin-directory-listing.md`). **This plan retires right after the reviewer's decision**,
+in the first commit after the freeze lifts. The header above is left stale until then.

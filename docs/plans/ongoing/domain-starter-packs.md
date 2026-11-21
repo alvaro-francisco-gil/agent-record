@@ -1,8 +1,8 @@
 # Starter packs per domain
 
 **Priority:** medium
-**Gate:** blocked:first real bootstrap from a clean install (recheck 2026-11-15)
-**Next:** in the same clean-install bootstrap, confirm a pack is offered after question 1, its rows are offered one at a time, and only justified skills are proposed
+**Gate:** blocked:agent-record `main` push freeze until the directory reviewer decides on 1.4.0 (recheck 2026-11-24)
+**Next:** Álvaro decides on the one gap the 2026-11-21 clean-install run found (pack rows came as one table, not one at a time; see Handoff): accept it and retire, or tighten question 4's wording in a version bump once the freeze lifts
 
 **Goal:** The bootstrap offers a starting routing table and set of questions per domain,
 so the interview starts from a sensible shape instead of a blank page. A record stays
@@ -73,6 +73,34 @@ sale, a regulatory approval.
 
 ## Handoff
 
-Built in 1.3.0 (2026-10-24). Verified so far only by `validate.py`, the test suite and a
-scratch run of the copied assets; this repo's bar for "verified" is a clean install with
-the behaviour observed. Retire once that bootstrap is seen to work.
+Built in 1.3.0 (2026-10-24), unchanged in 1.4.0 (`3efaabc`). The repo's gate is now the
+shell steps in `.github/workflows/validate.yml`; 1.4.0 removed `scripts/validate.py` and
+`tests/`.
+
+**Clean-install run, 2026-11-21** (the same run as `bootstrap-github-remote`: a fresh
+`CLAUDE_CONFIG_DIR`, 1.4.0 installed from the marketplace, `claude -p --resume` turn by
+turn, invented answers about a converted camper van):
+
+- **Pack offered after question 1: met.** Right after question 1 the agent said it had
+  picked the vehicle-or-asset pack as the closest fit. Question 1 asked "who do you ever
+  have to send documents to?" with inspector, insurer, approving authority and buyer as
+  examples. Its sensitive categories came back as question 3's prompts (papers and ID,
+  policy numbers, home address and parking spot, plate and VIN, photos with GPS, portal
+  logins).
+- **Rows offered one at a time: not met as written.** Question 4 showed one table: the
+  rows that arrived unprompted first, then two pack rows marked *Suggested*, with "for
+  each row, keep it, rename it or drop it". The human could rule on each row, and dropping
+  one worked. But it was one message, not one row per turn. The SKILL says "offer its rows
+  one at a time". Either the wording is tightened in the next version, or the table is
+  accepted as how a pack is offered and the acceptance line changes.
+- **Only justified skills proposed: met.** It proposed `system-of-record` (always offered)
+  and `plans-lifecycle` ("the water tank, the heater and the camper approval will run over
+  weeks"), each with a reason in the human's words. It treated the obligations register as
+  already in, because two dates were named. It offered nothing else. Both were enabled at
+  project scope in `.claude/settings.json`.
+- **Side finding, from the test harness and not a skill bug:** the agent's edit adding
+  `extraKnownMarketplaces` to `.claude/settings.json` was declined by the `-p` run's
+  permission mode. So the committed settings enabled both plugins without naming where
+  they come from, and the agent said so to the human and offered a follow-up commit.
+  Another run with that edit allowed would confirm the done-criterion "names its
+  marketplace".

@@ -1,8 +1,8 @@
 # The bootstrap ends with a remote, private by default
 
 **Priority:** medium
-**Gate:** blocked:first real bootstrap from a clean install (recheck 2026-11-15)
-**Next:** install system-of-record 1.3.0 from the marketplace on a clean machine, bootstrap a record, and confirm the repo is created private and its visibility read back
+**Gate:** blocked:agent-record `main` push freeze until the directory reviewer decides on 1.4.0 (recheck 2026-11-24)
+**Next:** acceptance met in the 2026-11-21 clean-install run (see Handoff); retire this plan in the first commit after the freeze lifts
 
 **Goal:** A bootstrapped record ends up in a hosted repo the human owns, created by the
 agent, private unless the human explicitly asks for public.
@@ -45,7 +45,8 @@ matters, its visibility, is already part of the gate.
   now load-bearing.
 
 Release: bump the version in all four manifests. `GEMINI.md` is unchanged, since no
-skill is added. Gate: `python3 scripts/validate.py && python3 -m pytest -q`.
+skill is added. Gate: the shell steps in `.github/workflows/validate.yml` (1.4.0 removed
+`scripts/validate.py` and `tests/`).
 
 ## Out of scope
 
@@ -55,6 +56,21 @@ skill is added. Gate: `python3 scripts/validate.py && python3 -m pytest -q`.
 
 ## Handoff
 
-Built in 1.3.0 (2026-10-24). Verified so far only by `validate.py`, the test suite and a
-scratch run of the copied assets; this repo's bar for "verified" is a clean install with
-the behaviour observed. Retire once that bootstrap is seen to work.
+Built in 1.3.0 (2026-10-24), unchanged in 1.4.0 (`3efaabc`).
+
+**Verified 2026-11-21 from a clean install.** A fresh `CLAUDE_CONFIG_DIR` added the
+`agent-record` marketplace from GitHub and installed `system-of-record` 1.4.0, then
+`claude -p --resume` drove the bootstrap turn by turn in an empty scratch directory, with
+invented answers (a converted camper van). Observed:
+
+- Question 3 asked visibility as a default ("private, named `camper-van`. Public
+  instead, or a different name?") and proposed the name from question 1. The test
+  overrode the name to `agent-record-bootstrap-test-20261121`.
+- After the first commit and the rename probe, `gh repo create --private --source .
+  --remote origin --push` worked: `origin` was set, `git ls-remote` showed the commit
+  pushed, and `gh repo view --json visibility` read back `PRIVATE`, which the agent told
+  the human in plain words, with the `core.hooksPath` note for new clones.
+- The throwaway repo was then left for Álvaro to delete: the `gh` token has no
+  `delete_repo` scope.
+
+Retire this plan once the freeze lifts.
