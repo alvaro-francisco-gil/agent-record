@@ -2,7 +2,7 @@
 
 **Priority:** medium
 **Gate:** blocked:agent-record `main` push freeze until the directory reviewer decides on 1.4.0 (recheck 2026-11-24)
-**Next:** Álvaro decides on the one gap the 2026-11-21 clean-install run found (pack rows came as one table, not one at a time; see Handoff): accept it and retire, or tighten question 4's wording in a version bump once the freeze lifts
+**Next:** none left to build: the plan's acceptance is met (Álvaro accepted the single table of suggested rows, 2026-11-21); retire this plan once the `main` push freeze lifts
 
 **Goal:** The bootstrap offers a starting routing table and set of questions per domain,
 so the interview starts from a sensible shape instead of a blank page. A record stays
@@ -87,12 +87,13 @@ turn, invented answers about a converted camper van):
   examples. Its sensitive categories came back as question 3's prompts (papers and ID,
   policy numbers, home address and parking spot, plate and VIN, photos with GPS, portal
   logins).
-- **Rows offered one at a time: not met as written.** Question 4 showed one table: the
-  rows that arrived unprompted first, then two pack rows marked *Suggested*, with "for
-  each row, keep it, rename it or drop it". The human could rule on each row, and dropping
-  one worked. But it was one message, not one row per turn. The SKILL says "offer its rows
-  one at a time". Either the wording is tightened in the next version, or the table is
-  accepted as how a pack is offered and the acceptance line changes.
+- **Pack rows offered as one table, each row ruled on: met** (acceptance changed
+  2026-11-21, Álvaro: the single table of suggested rows is how a pack is offered, and he
+  still rules on each row). Question 4 showed one table: the rows that arrived unprompted
+  first, then two pack rows marked *Suggested*, with "for each row, keep it, rename it or
+  drop it". The human ruled on each row, and dropping one worked. The run had been checked
+  against "rows offered one at a time"; that line was dropped rather than the wording
+  tightened.
 - **Only justified skills proposed: met.** It proposed `system-of-record` (always offered)
   and `plans-lifecycle` ("the water tank, the heater and the camper approval will run over
   weeks"), each with a reason in the human's words. It treated the obligations register as
