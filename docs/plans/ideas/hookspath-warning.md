@@ -15,5 +15,8 @@ checker runs anyway, so it is the cheapest place to notice.
 
 ## Design / approach
 
-One `git config --get core.hooksPath` call, a warning with the fix, and a test. No new
-dependencies: the script must still run on a bare Python 3.
+One `git config --get core.hooksPath` call and a warning with the fix. Since 1.4.0 this
+repo ships no checker: the change is a paragraph in section 1 of
+`skills/bootstrapping-a-system-of-record/assets/checks.md` plus a new numbered `RC`
+acceptance test, in one commit, with the blind dry run `AGENTS.md` requires. No new
+dependencies: the specified check must still run on a bare Python 3.

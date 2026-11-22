@@ -20,8 +20,9 @@ citation pointers rather than claims (the Citations API). Nothing general exists
 
 - Run the check in a fresh context (a subagent where the tool supports one), given only
   the draft and the record, not the drafting conversation.
-- Output a table: claim, source path (with line), or "no source". Rounded numbers,
-  metrics and filler are the three named failure modes, so flag them by name.
+- Output a table: claim, source path (with line), or "no source". Rule 2 names four
+  failure modes (a rounded number, an invented metric, filler, and fabricated parts of a
+  real total), so flag them by name.
 - Optional: `<!-- src: path#L12 -->` pointers in renderings that `record-check.py` can
   verify still resolve.
 
