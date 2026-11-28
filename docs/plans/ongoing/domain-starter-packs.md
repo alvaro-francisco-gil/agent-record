@@ -13,7 +13,7 @@ one skill; the pack is what changes.
 Comparable "about me" repos ship templates, and adopters ask what goes where. The
 convention is meant to fit very different records. A person's career, a newly
 self-employed person's business, and a single physical asset such as a vehicle all
-share the six rules, but their routing tables share almost nothing. AGENTS.md forbids
+share the six rules, but their routing tables share almost nothing. CONTRIBUTING.md forbids
 invented example records in this repo, so a pack can hold only **empty structure**:
 directory names, routing rows and the questions to ask, never sample facts.
 

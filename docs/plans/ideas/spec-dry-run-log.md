@@ -12,7 +12,7 @@ compared between releases, and the two environments nobody has run get run.
 
 As of `3efaabc` (2026-11-11), read on 2026-11-21.
 
-- `AGENTS.md` (*The checks are a specification, not code*) requires a blind dry run before
+- `CONTRIBUTING.md` (*The checks are a specification, not code*) requires a blind dry run before
   any release of `checks.md`: an agent that has seen no earlier implementation writes the
   checks from the file alone, in a scratch repo, and runs every test. Since 1.4.0 this is
   the repo's only test of the checks it specifies (CI covers the manifests, frontmatter
@@ -52,7 +52,7 @@ As of `3efaabc` (2026-11-11), read on 2026-11-21.
   the marketplace". On 2026-11-21 a marketplace install of 1.4.0 was bootstrapped through
   to its first commit and push, but the Handoffs do not say the checks were written or
   their tests passed in that run, so whether the sentence is now false is itself "not
-  recorded". `AGENTS.md` (*Per-repo policy*, "Verified
+  recorded". `CONTRIBUTING.md` (*Per-repo policy*, "Verified
   means") still says "The README says plainly that this has not yet happened in any tool",
   while the README has said "Verified in Claude Code and Codex" since `33e8301`
   (2026-10-20). The same policy line asks to "keep that note honest the moment it does".
@@ -75,7 +75,7 @@ As of `3efaabc` (2026-11-11), read on 2026-11-21.
   ambiguities. A specification that is getting clearer shows the first rising and the
   second falling across releases. Both are cheap, because the dry run is already
   mandatory; only writing them down is new.
-- **`AGENTS.md`**: the dry-run sentence gains two requirements. The run's row is added in
+- **`CONTRIBUTING.md`**: the dry-run sentence gains two requirements. The run's row is added in
   the release commit. And for a release that touches section 3 (the hook), at least one
   run executes the HK tests with a `sh` that is not bash (dash is one package away on any
   Linux). A run on macOS is recorded when a machine is available and listed under "what
@@ -84,7 +84,7 @@ As of `3efaabc` (2026-11-11), read on 2026-11-21.
   retelling them, so the note and the log cannot disagree. The "not yet been
   observed through an install" clause is rewritten in the same edit to say only what the
   2026-11-21 row records (it is dropped only if that run's test results can be recovered
-  from its transcript, not from memory), and `AGENTS.md`'s "has not
+  from its transcript, not from memory), and `CONTRIBUTING.md`'s "has not
   yet happened in any tool" becomes a pointer to the log.
 - **"What was not run" is the open list.** The unconfirmed marketplace line from the
   2026-11-21 run goes in that column of its row, so it survives the plan's retirement.
@@ -92,7 +92,7 @@ As of `3efaabc` (2026-11-11), read on 2026-11-21.
   `domain-starter-packs` are deleted, their run results move into rows. This is the first
   use of the file and should happen in the commit that retires them.
 
-This is not record-style furniture of the kind `AGENTS.md` forbids: it holds no invented
+This is not record-style furniture of the kind `CONTRIBUTING.md` forbids: it holds no invented
 example and no account of anything outside the repo. It is the test log of the repo's own
 specification, and every row is a run that happened.
 
@@ -115,7 +115,7 @@ under dash, with its row.
 As of 2026-11-21:
 
 - `docs/dry-runs.md` (new)
-- `AGENTS.md`
+- `CONTRIBUTING.md`
 - `README.md`
 - `skills/bootstrapping-a-system-of-record/assets/checks.md` (only if the dash run finds an ambiguity; then a new HK test and a version bump in the four manifests)
 

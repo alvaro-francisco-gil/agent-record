@@ -1,6 +1,8 @@
-# AGENTS.md
+# CONTRIBUTING.md
 
-Instructions for anyone — human or agent — working in this repo.
+Instructions for anyone — human or agent — working in this repo. **Agents: read this
+whole file before changing anything.** It is not called `AGENTS.md`, so no tool loads it
+on its own.
 
 ## What this repo is
 
@@ -149,9 +151,11 @@ loaded. So:
 
 ## Local agent discovery
 
-Claude Code and Codex read `AGENTS.md` directly. Use Claude Code 2.1.281 or
-newer; if a parent/local Claude instruction file shadows it, select
-`claude-md-and-agents-md` in `/config`.
+This file is `CONTRIBUTING.md`, not `AGENTS.md`, on purpose. Anthropic's plugin directory
+refuses a repo that tracks any `AGENTS.md`, `CLAUDE.md` or `CLAUDE.local.md` (any case) or a
+`.claude/rules`, `.claude/skills`, `.claude/commands` or `.claude/agents` folder, so none of
+them may be committed here, and CI fails if one is. Claude Code and Codex therefore don't load
+these instructions by themselves: point your agent at this file before it starts.
 
 Published skill sources stay in `skills/`. For local discovery while working in
 this repo, `.agents/skills` points to that directory and `.claude/skills` points

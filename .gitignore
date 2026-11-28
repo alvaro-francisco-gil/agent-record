@@ -4,6 +4,6 @@
 __pycache__/
 node_modules/
 
-# Local skill discovery only; the plugin directory refuses tracked symlinks (see AGENTS.md)
+# Local skill discovery only; the plugin directory refuses tracked symlinks (see CONTRIBUTING.md)
 .agents/skills
 .claude/skills

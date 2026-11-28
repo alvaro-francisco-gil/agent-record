@@ -15,7 +15,7 @@ As of `3efaabc` (2026-11-11), read on 2026-11-21.
   `scripts/record-check.py`, `scripts/agenda.py` and `.githooks/pre-commit` once, from
   `skills/bootstrapping-a-system-of-record/assets/checks.md`, and proves them against its
   71 acceptance tests (36 + 18 + 17).
-- `AGENTS.md` (*The checks are a specification, not code*) makes every later fix "a change
+- `CONTRIBUTING.md` (*The checks are a specification, not code*) makes every later fix "a change
   to the spec and a new or changed numbered test", because "a lesson not written as a test
   is a lesson the next freshly written checker will miss". That covers the next record.
   Nothing covers the records that already exist: their checks were written from the
@@ -31,7 +31,7 @@ As of `3efaabc` (2026-11-11), read on 2026-11-21.
   that version. `assets/AGENTS-sections.md` records `<PLUGIN VERSION>` in the adopter's
   agents file and says to re-run the tests "before changing one". Neither says what to do
   when the plugin moves on.
-- The plugin does move on by itself: `AGENTS.md` (*Releasing*) notes that Claude Code
+- The plugin does move on by itself: `CONTRIBUTING.md` (*Releasing*) notes that Claude Code
   auto-updates an installed plugin when its version changes. So the specification an
   adopter's session can read becomes newer than the checks in the repo, silently.
 - `bootstrapping-a-system-of-record` says of itself "This skill runs once", and
@@ -47,8 +47,8 @@ As of `3efaabc` (2026-11-11), read on 2026-11-21.
 
 1. **`checks.md` gains a short "Changes by specification version" section**: per version,
    the ids of the tests added or changed and one line on the hole each closes. The
-   `AGENTS.md` rule becomes: a behaviour change is the spec, the numbered test, **and its
-   line in that list**, in one commit. The same rule gains a new clause, which `AGENTS.md`
+   `CONTRIBUTING.md` rule becomes: a behaviour change is the spec, the numbered test, **and its
+   line in that list**, in one commit. The same rule gains a new clause, which `CONTRIBUTING.md`
    does not state today: test ids are never reused or renumbered, so the list stays
    valid.
 2. **The bootstrap skill gains a section, "The repo already has checks"**, next to *The
@@ -74,7 +74,7 @@ As of `3efaabc` (2026-11-11), read on 2026-11-21.
    agent task per record, not an automatic one.
 
 Release: `skills/` changes, so the version is bumped in all four manifests; `checks.md`
-changes, so the blind dry run `AGENTS.md` requires is run first, including one upgrade
+changes, so the blind dry run `CONTRIBUTING.md` requires is run first, including one upgrade
 from a 1.4.0-written set of checks.
 
 **What it cannot do:** it reaches a record only when a session opens there with a newer
@@ -110,7 +110,7 @@ As of 2026-11-21:
 - `skills/bootstrapping-a-system-of-record/SKILL.md`
 - `skills/bootstrapping-a-system-of-record/assets/AGENTS-sections.md`
 - `README.md`
-- `AGENTS.md`
+- `CONTRIBUTING.md`
 - `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`
 
 ## Approval

@@ -1,6 +1,6 @@
 name: validate
 
-# Every step is a line or two of shell. This repo holds no scripts (AGENTS.md says why),
+# Every step is a line or two of shell. This repo holds no scripts (CONTRIBUTING.md says why),
 # and a long program inside this file would be the same thing as a script.
 
 on:
@@ -18,6 +18,9 @@ jobs:
 
       - name: Only Markdown, text, JSON, YAML and images (plus LICENSE, .gitignore, .gitkeep)
         run: "! git ls-files | grep -vE '\\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$|^(LICENSE|\\.gitignore)$|(^|/)\\.gitkeep$'"
+
+      - name: No AGENTS.md, CLAUDE.md, CLAUDE.local.md or .claude/{rules,skills,commands,agents}
+        run: "! git ls-files | grep -iE '(^|/)(agents|claude|claude\\.local)\\.md$|(^|/)\\.claude/(rules|skills|commands|agents)(/|$)'"
 
       - name: No tracked symlinks
         run: "! git ls-files -s | grep ^120000"

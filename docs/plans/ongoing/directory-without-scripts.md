@@ -1,8 +1,8 @@
 # Ship the plugin without scripts, so the Anthropic directory can list it
 
 **Priority:** high — System of Record cannot be listed in Anthropic's plugin directory until no script is left in this repo
-**Gate:** blocked:Anthropic directory check of 1.4.1 (1.4.0 refused on 2026-11-22 for the two tracked skill symlinks, `LOCAL_CODE_NOT_READ`; 1.4.1 untracks them, pushed 2026-11-28; recheck 2026-11-29)
-**Next:** after "Check for new commits" in the portal, confirm Directory policy passes and 1.4.1 goes to a reviewer, then record the outcome in the workspace plan
+**Gate:** blocked:Anthropic directory check of 1.4.2 (1.4.1 refused 2026-11-28 for the root `AGENTS.md`, which the directory refuses by name; 1.4.2 renames it `CONTRIBUTING.md`; recheck 2026-11-29)
+**Next:** after "Check for new commits" in the portal, confirm Directory policy passes and 1.4.2 goes to a reviewer, then record the outcome in the workspace plan
 
 **Goal:** One repo and one plugin, with no file in it that the directory refuses. The setup
 skill keeps installing the same three checks, but the adopter's agent writes them from a
@@ -18,7 +18,7 @@ commit. Decided by Álvaro on 2026-11-11.
   with no NUL bytes. A license, readme, `.gitignore` and the icon may stay.
 - "Verified" there means Anthropic knows the organization is a real company. A personal
   account will not become one, so the files have to go. (This is not the "Verified" of this
-  repo's AGENTS.md, which means "installed into a clean repo and observed".)
+  repo's CONTRIBUTING.md, which means "installed into a clean repo and observed".)
 - The directory unpacks the whole repo (69 files for v1.3.0, symlinked skill folders
   resolved), not only the plugin's files. Dev tooling counts too.
 - Cross-repo history and the portal's own wording:
@@ -84,7 +84,7 @@ command, the expected exit code and output.
 - `README.md` (lines ~139–264 at `158ed7a`), `START.md`, `START.es.md`: "copied unchanged"
   becomes "written from a spec and tested". Say plainly what that costs: two adopters'
   checkers will not be byte-identical, and the tests are what they share.
-- `AGENTS.md`: `## Per-repo policy` ("The gate before every commit", "Assets are shipped as
+- `CONTRIBUTING.md`: `## Per-repo policy` ("The gate before every commit", "Assets are shipped as
   they are copied") and the description of the bootstrap skill. New policy: **no file in
   this repo may be anything but Markdown, text, JSON, YAML or an allowed image, and none may
   start with `#!`**, with the reason. Keep the rule that every example is invented.
@@ -122,7 +122,7 @@ version to go to a person for review. Record the outcome in the workspace plan a
 Built on 2026-11-11, committed to `main`, **not pushed** (pushing triggers the directory's
 scan, and Álvaro reviews first). Done: `assets/checks.md` written from the scripts at
 `158ed7a` and their tests (every hardening comment is a numbered test); the scripts,
-`scripts/validate.py` and `tests/` removed; the skill, README, START pages and AGENTS.md
+`scripts/validate.py` and `tests/` removed; the skill, README, START pages and CONTRIBUTING.md
 updated; the gate is now short shell steps in `.github/workflows/validate.yml`, which also
 absorbed `gemini-imports-check` and `version-bump-check` (both retired);
 `ci-portability-matrix` retired, since the assets it tested no longer exist; version 1.4.0.

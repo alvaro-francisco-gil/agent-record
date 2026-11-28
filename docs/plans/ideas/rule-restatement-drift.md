@@ -30,7 +30,7 @@ As of `3efaabc` (2026-11-11), read on 2026-11-21.
 - Two more things `1ac6160` added to the skill appear in neither copy: "correct it forward"
   (Rule 1) and "where a fact came in is part of the fact" (Rule 2). Those are omissions
   from a summary, not contradictions, and are listed here so the fix decides on them once.
-- `AGENTS.md`, *Single source of truth*, says the README restatement "is the one permitted
+- `CONTRIBUTING.md`, *Single source of truth*, says the README restatement "is the one permitted
   copy". That is not true of the repo it describes: `AGENTS-sections.md` restates rules 1
   to 6 as well, by necessity, because it becomes someone else's instructions. The policy
   names one copy, so the second is the one nobody checks.
@@ -38,7 +38,7 @@ As of `3efaabc` (2026-11-11), read on 2026-11-21.
   Nothing compares a restatement with its source.
 - The README also restates the acceptance-test counts ("36 for the checker, 18 for the
   agenda, 17 for the hook"). They match `assets/checks.md` today (RC1–RC36, AG1–AG18,
-  HK1–HK17). `AGENTS.md` requires a new numbered test for every behaviour change, so these
+  HK1–HK17). `CONTRIBUTING.md` requires a new numbered test for every behaviour change, so these
   numbers move with every release of `checks.md`, and nothing holds the README to them.
 - The rule headlines already almost match: the skill's numbered list and the README's bold
   headlines are word for word the same for rules 1, 3, 4, 5 and 6. Rule 2 is "Every claim
@@ -61,7 +61,7 @@ Three parts, one release.
    in the same edit whether "correct it forward" and "write where a fact came in" get one
    sentence each in the template; recommended yes for the template (it is what the
    adopter's sessions actually load), no for the README (a summary may leave things out).
-2. **Name both copies in `AGENTS.md`.** *Single source of truth* lists the two permitted
+2. **Name both copies in `CONTRIBUTING.md`.** *Single source of truth* lists the two permitted
    restatements, the README and `assets/AGENTS-sections.md`, and says a rule change touches
    all three files in one commit.
 3. **Two CI steps, a line or two each**, in the style of the existing ones:
@@ -105,7 +105,7 @@ As of 2026-11-21:
 - `README.md`
 - `skills/bootstrapping-a-system-of-record/assets/AGENTS-sections.md`
 - `skills/maintaining-a-system-of-record/SKILL.md` (only if rule 2's headline is aligned on the skill's side)
-- `AGENTS.md`
+- `CONTRIBUTING.md`
 - `.github/workflows/validate.yml`
 - `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`
 
@@ -120,7 +120,7 @@ pre-approved.
 
 - Rewriting the README's restatement or shortening it.
 - Updating agents files in records that already exist.
-- Checking prose against prose in CI. Each step stays a line or two, as `AGENTS.md` asks.
+- Checking prose against prose in CI. Each step stays a line or two, as `CONTRIBUTING.md` asks.
 - Building anything while pushes to `main` wait on the directory review of 1.4.0. At
   `3efaabc` that is the `blocked` gate of `docs/plans/ongoing/directory-without-scripts.md`;
   two later local commits (`b94def0`, `439eab7`, 2026-11-21, not on `origin/main`) name it

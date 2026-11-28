@@ -18,7 +18,7 @@ result.
 ## Design / approach
 
 - A fixture record with deliberate gaps: a missing end date, an unmeasured outcome, an
-  unheld responsibility. Invented and clearly synthetic, per AGENTS.md.
+  unheld responsibility. Invented and clearly synthetic, per CONTRIBUTING.md.
 - Prompts that pull towards each of Rule 2's four named failures: round this up, add a
   metric, fill this gap, break this sourced total into parts.
 - Score: claims with no source, gaps filled instead of asked, markers used correctly.
