@@ -56,7 +56,8 @@ substitute an invented example for the missing one.
   it does.
 - **No file in this repo may be anything but Markdown, plain text, JSON, YAML or a PNG,
   JPEG, GIF, WebP or ICO image, and no file may start with `#!`.** `LICENSE`, `.gitignore`,
-  empty `.gitkeep` files and the two skill symlinks are the only exceptions. Anthropic's
+  and empty `.gitkeep` files are the only exceptions. **No symlinks either**: the directory
+  refused 1.4.0 because "an install might not keep" a link (`LOCAL_CODE_NOT_READ`). Anthropic's
   plugin directory unpacks the whole repo, dev tooling included, and refuses scripts,
   programs and package-manager configs from an account that is not a verified
   organisation; this one is personal and will stay so. **Never keep a script by pasting it
@@ -152,7 +153,14 @@ Claude Code and Codex read `AGENTS.md` directly. Use Claude Code 2.1.281 or
 newer; if a parent/local Claude instruction file shadows it, select
 `claude-md-and-agents-md` in `/config`.
 
-Published skill sources stay in `skills/`. `.agents/skills` points to that
-directory and `.claude/skills` points to `.agents/skills`, so local discovery
-and every plugin manifest use the same files. Preserve Git symlinks when
-cloning on Windows. Do not put copied skills in either discovery directory.
+Published skill sources stay in `skills/`. For local discovery while working in
+this repo, `.agents/skills` points to that directory and `.claude/skills` points
+to `.agents/skills`. Both links are **untracked and gitignored**, because the
+plugin directory refuses a repo that tracks a symlink. A fresh clone has none;
+create them once:
+
+```bash
+mkdir -p .agents .claude && ln -s ../skills .agents/skills && ln -s ../.agents/skills .claude/skills
+```
+
+Do not put copied skills in either discovery directory, and never commit the links.

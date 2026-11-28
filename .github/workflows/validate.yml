@@ -16,8 +16,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Only Markdown, text, JSON, YAML and images (plus LICENSE, .gitignore, .gitkeep, the skill symlinks)
-        run: "! git ls-files | grep -vE '\\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$|^(LICENSE|\\.gitignore)$|(^|/)\\.gitkeep$|^\\.(agents|claude)/skills$'"
+      - name: Only Markdown, text, JSON, YAML and images (plus LICENSE, .gitignore, .gitkeep)
+        run: "! git ls-files | grep -vE '\\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$|^(LICENSE|\\.gitignore)$|(^|/)\\.gitkeep$'"
+
+      - name: No tracked symlinks
+        run: "! git ls-files -s | grep ^120000"
 
       - name: "No file starts with #!"
         run: |
