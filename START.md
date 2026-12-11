@@ -7,7 +7,8 @@ your life (a vehicle, a new business, your career, a project) that an AI assista
 up to date with you: the important facts, the papers and the deadlines.
 
 **You need:** [Claude Code](https://claude.com/claude-code) installed and signed in to
-your own Claude account, and a free [GitHub](https://github.com/signup) account.
+your own Claude account. A free [GitHub](https://github.com/signup) account helps if you
+want a backup, but you don't need one to start.
 
 **Then:** open Claude Code, copy the message below (the copy button is at its top
 right), paste it, and answer its questions. It asks one at a time, and nothing is saved
@@ -23,17 +24,16 @@ words, and ask me before anything that can't be undone. Talk to me in my languag
 1. Start by interviewing me, one question at a time: what this record is about, what I
    want it to do for me, who I ever send documents to, and which dates cost me if I miss
    them. Don't assume; if I'm vague, give me examples and let me pick.
-2. Check that git, Python 3 and the GitHub CLI (gh) are installed. Install what's missing,
-   or tell me exactly what to click. If gh isn't logged in, have me run `gh auth login`
-   myself. Never ask me for a password or a token.
+2. Check that git and Python 3 are installed. If something is missing, tell me exactly
+   what to click to install it. Never ask me for a password or a token.
 3. Install the plugin that knows how to build this:
    claude plugin install system-of-record --marketplace alvaro-francisco-gil/agent-record
-   (version 1.4.0 or later). If its skills don't appear, tell me to restart Claude and
+   (version 1.4.3 or later). If its skills don't appear, tell me to restart Claude and
    paste this message again; you'll pick up where we left off.
 4. Then use its bootstrapping-a-system-of-record skill, in a new folder under my home
    directory named after what we're recording. Follow it exactly, reusing what I already
    told you: nothing is saved to history until we've agreed what must never go in, it
-   only adds the tools my answers justify, and the GitHub repo is private unless I say
+   only adds the tools my answers justify, and any backup stays private unless I say
    otherwise.
 5. Never invent a date, an amount or a fact. Mark it as unknown and ask me.
 6. When you finish, tell me in three short lines: where the record lives, how to ask you

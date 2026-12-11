@@ -1,8 +1,8 @@
 # Ship the plugin without scripts, so the Anthropic directory can list it
 
 **Priority:** high — System of Record cannot be listed in Anthropic's plugin directory until no script is left in this repo
-**Gate:** blocked:Anthropic directory check of 1.4.2 (1.4.1 refused 2026-11-28 for the root `AGENTS.md`, which the directory refuses by name; 1.4.2 renames it `CONTRIBUTING.md`; recheck 2026-11-29)
-**Next:** after "Check for new commits" in the portal, confirm Directory policy passes and 1.4.2 goes to a reviewer, then record the outcome in the workspace plan
+**Gate:** blocked:Anthropic directory check of 1.4.3 (1.4.2 refused 2026-12-05 by Directory policy for behaviour a non-Verified org may not ship: the bootstrap signed in with `gh` and pushed, and installed plugins from GitHub marketplaces; 1.4.3 leaves both to the human)
+**Next:** after "Check for new commits" in the portal, confirm Directory policy passes and 1.4.3 goes to a reviewer, then record the outcome in the workspace plan
 
 **Goal:** One repo and one plugin, with no file in it that the directory refuses. The setup
 skill keeps installing the same three checks, but the adopter's agent writes them from a

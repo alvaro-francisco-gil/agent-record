@@ -67,6 +67,10 @@ substitute an invented example for the missing one.
   rule rather than meeting it. Describe behaviour and tests instead; a short command line in
   a test scenario is fine, a function body is not. CI enforces the file types and the `#!`
   rule.
+- **The skills never sign in, push, fetch or install on their own.** The directory refused 1.4.2
+  because the bootstrap ran `gh auth login` and `gh repo create --push` and installed plugins
+  from GitHub marketplaces: behaviour it accepts only from a verified organisation. A skill
+  may tell the human how to do such a thing; the human does it, or asks for it themselves.
 - **The gate** is `.github/workflows/validate.yml`, which runs on every push and pull
   request: every JSON file parses, every skill's frontmatter loads and names its directory,
   `GEMINI.md` imports every skill, the four versions agree, a change under `skills/` or to

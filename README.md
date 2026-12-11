@@ -75,7 +75,7 @@ perimeter contains; it does not get to skip having one.
 | Skill | Purpose |
 |---|---|
 | `maintaining-a-system-of-record` | The convention. The six rules, how to tell a record layer from code, and what belongs to the adopting repo rather than to the skill. |
-| `bootstrapping-a-system-of-record` | The front door. Four interview questions, then a scaffold: the agents file, the routing destinations, the checker, a generated pre-commit hook, and a private GitHub repo. |
+| `bootstrapping-a-system-of-record` | The front door. Four interview questions, then a scaffold: the agents file, the routing destinations, the checker, a generated pre-commit hook, and advice on keeping a private backup. |
 
 Both ship in one install. The bootstrap skill runs once; the convention skill is what the
 repo lives by afterwards.
@@ -263,9 +263,10 @@ The skills are Markdown instructions and make no network requests. The plugin co
 nothing and sends nothing anywhere. The bootstrap skill has your agent write small checks into your
 repo, `scripts/record-check.py` (a Python linter with no dependencies), a pre-commit hook
 in `.githooks/`, and `scripts/agenda.py` if the record has deadlines, and all of them run
-only locally. You can read each one before it is committed. At the end it creates a GitHub repo with your own `gh` login, **private
-unless you explicitly ask for public**, and pushes to it. Your record stays in your own repo, under
-your control. The perimeter step exists so you decide what may be committed before the
+only locally. You can read each one before it is committed. It never signs in anywhere, creates a remote repo or pushes: at the end it tells you how to
+keep a backup yourself, in a repo that stays **private unless you explicitly chose public**,
+and recommends other plugins only for you to install. Your record stays in your own repo,
+under your control. The perimeter step exists so you decide what may be committed before the
 first commit.
 
 ## Troubleshooting

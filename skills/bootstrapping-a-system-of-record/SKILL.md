@@ -1,6 +1,6 @@
 ---
 name: bootstrapping-a-system-of-record
-description: "Use when setting up a repo, or a layer inside one, to hold the authoritative record of a real person, organisation, business, asset or research project — \"I want my agent to know my business\", \"set up a repo for my career\", \"a place for everything about my van\", \"I just became self-employed, help me keep track\", adopting the system-of-record convention. Interviews, declares the perimeter before anything is committed, scaffolds from a starter pack, installs the skills the answers justify, and creates a private GitHub repo."
+description: "Use when setting up a repo, or a layer inside one, to hold the authoritative record of a real person, organisation, business, asset or research project — \"I want my agent to know my business\", \"set up a repo for my career\", \"a place for everything about my van\", \"I just became self-employed, help me keep track\", adopting the system-of-record convention. Interviews, declares the perimeter before anything is committed, scaffolds from a starter pack, recommends the skills the answers justify, and explains how to keep a private backup."
 ---
 
 # Bootstrapping a system of record
@@ -93,13 +93,12 @@ deleted and rewritten in another language?** If yes, it belongs to the record.
 it, because the hook is generated from them:
 
 1. **Public or private** — and private is not the same as safe. Access widens over a repo's
-   life and history never narrows. Ask it as a default, not as an open choice: *"This will
-   live in a GitHub repo under your account, private. Do you want it public instead?"*
+   life and history never narrows. Ask it as a default, not as an open choice: *"This record
+   stays private: if you ever copy it to a host such as GitHub, that copy is private too. Do
+   you want it public instead?"*
    **Silence, "I don't know" or "whatever" means private.** Public only on an explicit yes,
    and before accepting it, say that every file ever committed will be readable by anyone,
-   forever. Propose the repo name from question 1's subject, in kebab-case, and confirm it.
-   If they already use another host, use that instead; GitHub is the default, not a
-   requirement.
+   forever. Propose the folder name from question 1's subject, in kebab-case, and confirm it.
 2. **The categories that never enter, and where they live instead.** This is prose, not a
    directory listing. It becomes the perimeter section.
 3. **Path patterns that must never be committed** — these fill `<FORBIDDEN_PATTERNS>` in the
@@ -147,13 +146,14 @@ becomes its first rows.
 
 ## Skills to offer
 
-`assets/skill-catalogue.md` lists what the bootstrap may install. **Propose only what the
+`assets/skill-catalogue.md` lists what the bootstrap may recommend. **Propose only what the
 answers justify, one reason each, in their words:** "you mentioned the inspection and the
 insurance renewal → the obligations register"; "the conversion will run for months →
 plans". `system-of-record` itself is always offered at project scope, so every clone loads
-the convention. Install what they accept, as the catalogue describes, and nothing else.
+the convention. The human installs what they accept, with the line the catalogue gives;
+you install nothing yourself.
 
-- **Anti-pattern: installing the whole catalogue.** Every loaded skill competes for
+- **Anti-pattern: recommending the whole catalogue.** Every loaded skill competes for
   attention in every session. A skill nobody needed is noise from then on.
 - **Anti-pattern: offering a skill the interview gave no reason for.** If you can't name
   the answer that justifies it, don't offer it. Skills get added the way routing rows do:
@@ -229,23 +229,18 @@ the human rather than skipping it.
    whatever document looks most finished.
    One true, sourced fact with one honest gap in it demonstrates the evidence rule and the
    markers together, which is worth more than any amount of prose describing them.
-8. **The skills they accepted**, installed at project scope as `assets/skill-catalogue.md`
-   describes, so `.claude/settings.json` goes into the first commit.
+8. **The skills they accepted**: give the human the install line from
+   `assets/skill-catalogue.md`. If they run it before the first commit,
+   `.claude/settings.json` goes into that commit.
 9. **Run `python3 scripts/record-check.py`, then commit** — only once every acceptance test
    for every installed check has passed.
-10. **Create the remote and push**, after the first commit and after hook verification
-    step 4, never earlier. Pushing is not a way to save progress mid-interview.
-    1. `gh auth status`. If `gh` is missing or not logged in, walk the human through
-       installing it and running `gh auth login` themselves. **A token never passes
-       through the conversation.**
-    2. `gh repo create <name> --private --source . --remote origin --push`, or
-       `--public` on the explicit yes from question 3.
-    3. `gh repo view --json visibility` and say the visibility back to the human, in
-       plain words.
-
-    Without `gh`, the human creates an **empty** repo on the host's website (no README,
-    no licence, so the first push does not conflict) and gives you its URL. Then
-    `git remote add origin <url>` and `git push -u origin HEAD`. A remote makes a second
+10. **Tell the human how to back it up.** The record now lives only on this machine. Say so
+    in plain words, and that a copy elsewhere is theirs to make: a **private** repo on a
+    host they already use, created with their own account. This skill does not sign in to
+    a host, create a repo or push; if the human asks you to, that is their request, made
+    after hearing this, not a step of the bootstrap. Tell them two things that hold
+    whichever way they do it: keep the repo private unless question 3 got an explicit yes
+    for public, and check its visibility on the host's own page. A remote makes a second
     clone likely, and a second clone has no hook: this is when the agents file's
     `core.hooksPath` note starts to matter, so say it again.
 
@@ -421,7 +416,7 @@ Then, in order:
 - Every routing destination exists.
 - If a dated obligation came up, `obligations.md` holds it and `scripts/agenda.py --check`
   passes.
-- Every installed skill traces to an interview answer, and `.claude/settings.json` names
-  its marketplace.
-- The remote exists, and its visibility was read back from the host and told to the human.
+- Every skill recommended traces to an interview answer.
+- The human has heard that the record lives only on this machine, and how to keep a
+  private backup.
 - The human has heard, in plain words, what the perimeter covers and what the hook cannot do.
