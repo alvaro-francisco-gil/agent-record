@@ -67,6 +67,9 @@ substitute an invented example for the missing one.
   rule rather than meeting it. Describe behaviour and tests instead; a short command line in
   a test scenario is fine, a function body is not. CI enforces the file types and the `#!`
   rule.
+- **No images or fonts, not even an icon.** The directory refused 1.4.3 because "the automated
+  review can't check" images and fonts; `.claude-plugin/icon.png` was the only one, so it went
+  in 1.4.4. The listing's icon, if any, is set in the portal, not committed here.
 - **The skills never sign in, push, fetch or install on their own.** The directory refused 1.4.2
   because the bootstrap ran `gh auth login` and `gh repo create --push` and installed plugins
   from GitHub marketplaces: behaviour it accepts only from a verified organisation. A skill
